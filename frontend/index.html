@@ -3,230 +3,609 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Kala Setu AI — Artisan Market Linkage</title>
+  <title>Kala Setu AI — Artisan Market Linkage Toolkit</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    * { box-sizing: border-box; }
-    body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
-      margin: 0;
-      padding: 24px;
+    :root {
+      --bg: #fdf8f3;
+      --surface: #ffffff;
+      --surface-soft: #faf2ea;
+      --border: #eadbc8;
+      --text: #2c1d14;
+      --muted: #705a4b;
+      --primary: #c2410c;
+      --primary-dark: #9a3412;
+      --accent: #0f766e;
+      --accent-soft: #e6f4f1;
+      --shadow: 0 12px 32px rgba(44, 29, 20, 0.08);
+      --radius: 18px;
     }
-    .container { max-width: 980px; margin: 0 auto; }
-    header { margin-bottom: 24px; }
-    h1 { margin: 0 0 6px; font-size: 1.9rem; color: #9a3412; }
-    header p { margin: 0; color: #475569; }
-    .grid {
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+      background:
+        radial-gradient(circle at top right, #fde8d3 0%, transparent 42%),
+        radial-gradient(circle at bottom left, #f3e4d7 0%, transparent 45%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 28px 20px 56px;
+    }
+
+    /* Header / Hero */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 28px;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.15rem;
+      color: var(--primary-dark);
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #ea580c);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-family: "Playfair Display", serif;
+      font-size: 1.25rem;
+      box-shadow: 0 6px 14px rgba(194, 65, 12, 0.28);
+    }
+
+    .status-pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid #cceae4;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 700px;
+      margin: 0 auto 30px;
+    }
+
+    .hero h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: clamp(2rem, 4vw, 2.85rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--text);
+    }
+
+    .hero h1 span { color: var(--primary); }
+
+    .hero p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    /* Tabs */
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      background: var(--surface);
+      padding: 6px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(44, 29, 20, 0.04);
+      max-width: 580px;
+      margin: 0 auto 24px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      flex: 1;
+      min-width: 150px;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover { color: var(--text); background: var(--surface-soft); }
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(194, 65, 12, 0.25);
+    }
+
+    /* Main Panel */
+    .panel {
+      display: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease;
+    }
+    .panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .panel-header {
+      margin-bottom: 20px;
+    }
+
+    .panel-header h2 {
+      font-family: "Playfair Display", serif;
+      margin: 0 0 4px;
+      font-size: 1.5rem;
+    }
+
+    .panel-header p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .two-col {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
+      gap: 24px;
+      align-items: start;
     }
-    .card {
-      background: #fff;
-      border: 1px solid #e2e8f0;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
-      display: flex;
-      flex-direction: column;
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin: 14px 0 6px;
+      color: var(--text);
     }
-    h2 { font-size: 1.15rem; margin: 0 0 12px; color: #1e293b; }
-    label { display: block; font-size: 0.85rem; margin: 10px 0 4px; font-weight: 600; color: #334155; }
-    input, textarea, select, button {
+    label:first-child { margin-top: 0; }
+
+    input[type="number"],
+    input[type="text"],
+    select,
+    textarea {
       width: 100%;
-      padding: 9px 11px;
-      border-radius: 8px;
-      border: 1px solid #cbd5e1;
-      font-size: 0.9rem;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: #fffdfb;
+      color: var(--text);
       font-family: inherit;
+      font-size: 0.95rem;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
-    button {
-      margin-top: 12px;
-      background: #c2410c;
-      color: #fff;
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(194, 65, 12, 0.12);
+    }
+
+    /* Upload Dropzone */
+    .dropzone {
+      border: 2px dashed #d8c2a8;
+      background: var(--surface-soft);
+      border-radius: 14px;
+      padding: 28px 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .dropzone:hover, .dropzone.dragover {
+      border-color: var(--primary);
+      background: #fff4ea;
+    }
+    .dropzone input { display: none; }
+    .dropzone-icon { font-size: 2rem; margin-bottom: 6px; }
+    .dropzone strong { display: block; color: var(--text); margin-bottom: 4px; }
+    .dropzone small { color: var(--muted); font-size: 0.82rem; }
+
+    /* Buttons */
+    .btn {
+      width: 100%;
       border: none;
+      border-radius: 11px;
+      padding: 12px 16px;
+      font-family: inherit;
+      font-size: 0.95rem;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.15s ease;
+      margin-top: 16px;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
     }
-    button:hover { background: #9a3412; }
-    button:disabled { opacity: 0.6; cursor: not-allowed; }
-    .btn-secondary {
-      background: #0f172a;
-      margin-top: 8px;
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), #d94e14);
+      color: #fff;
+      box-shadow: 0 6px 16px rgba(194, 65, 12, 0.24);
     }
-    .btn-secondary:hover { background: #334155; }
+    .btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .btn-primary:disabled { opacity: 0.65; cursor: not-allowed; transform: none; }
+
+    .btn-dark {
+      background: #2c1d14;
+      color: #fff;
+      margin-top: 12px;
+    }
+    .btn-dark:hover { background: #1e130c; }
+
     .btn-voice {
-      background: #0369a1;
-      margin-top: 8px;
+      background: var(--accent);
+      color: #fff;
+      margin-top: 0;
+      white-space: nowrap;
+      width: auto;
+      padding: 11px 18px;
     }
-    .btn-voice:hover { background: #075985; }
+    .btn-voice:hover { background: #115e59; }
     .btn-voice.listening {
       background: #dc2626;
       animation: pulse 1.2s infinite;
     }
     @keyframes pulse {
       0%, 100% { opacity: 1; }
-      50% { opacity: 0.7; }
+      50% { opacity: 0.72; }
     }
-    .row { display: flex; gap: 8px; align-items: center; }
-    .row > * { flex: 1; }
+
+    .voice-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* Before/After Grid */
     .compare-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin-top: 12px;
+      gap: 12px;
     }
-    .img-box {
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 6px;
-      background: #f8fafc;
+    .img-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
       text-align: center;
     }
-    .img-box span {
-      display: block;
+    .img-card span {
+      display: inline-block;
       font-size: 0.75rem;
-      font-weight: 600;
-      color: #64748b;
-      margin-bottom: 4px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 8px;
     }
-    .img-box img {
-      max-width: 100%;
-      border-radius: 6px;
-      display: block;
-      margin: 0 auto;
-    }
-    .result {
-      margin-top: 12px;
-      padding: 12px;
-      background: #f1f5f9;
+    .img-card img {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      object-fit: cover;
       border-radius: 8px;
+      background: #fff;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .placeholder-box {
+      aspect-ratio: 1 / 1;
+      border-radius: 8px;
+      background: #fff;
+      border: 1px dashed #d8c2a8;
+      display: grid;
+      place-items: center;
+      color: var(--muted);
       font-size: 0.85rem;
-      white-space: pre-wrap;
-      border: 1px solid #e2e8f0;
-      line-height: 1.45;
+      padding: 12px;
     }
-    .status-note {
-      font-size: 0.78rem;
-      color: #64748b;
-      margin-top: 6px;
-      min-height: 1em;
+
+    /* Listing Output */
+    .output-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      min-height: 210px;
     }
-    .price-grid {
+    .output-box h3 {
+      margin: 0 0 8px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .output-box p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border);
+      color: var(--primary-dark);
+    }
+
+    /* Price Tiles */
+    .price-cards {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-top: 12px;
+      gap: 10px;
+      margin-bottom: 14px;
     }
-    .price-tile {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 8px;
-      padding: 8px 6px;
+    .price-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 10px;
       text-align: center;
     }
-    .price-tile.recommended {
-      background: #fff7ed;
-      border-color: #fdba74;
+    .price-card.featured {
+      background: linear-gradient(180deg, #fff5eb 0%, #ffe8d2 100%);
+      border-color: #f6b385;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(194, 65, 12, 0.12);
     }
-    .price-tile small { display: block; font-size: 0.7rem; color: #64748b; }
-    .price-tile strong { font-size: 0.95rem; color: #0f172a; }
+    .price-card small {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    .price-card strong {
+      font-size: 1.35rem;
+      color: var(--text);
+    }
+    .price-card.featured strong { color: var(--primary-dark); }
+
+    .breakdown-list {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 0.9rem;
+    }
+    .breakdown-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      border-bottom: 1px solid #eadbc8;
+    }
+    .breakdown-row:last-child { border-bottom: none; font-weight: 700; }
+
+    .status-note {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 10px;
+      min-height: 1.2em;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 34px;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+    footer a {
+      color: var(--primary-dark);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    footer a:hover { text-decoration: underline; }
+
+    @media (max-width: 600px) {
+      .price-cards { grid-template-columns: 1fr; }
+      .compare-grid { grid-template-columns: 1fr; }
+      .panel { padding: 20px; }
+    }
   </style>
 </head>
 <body>
   <div class="container">
-    <header>
-      <h1>Kala Setu AI</h1>
-      <p>Empowering Indian artisans with studio product photos, multilingual voice-to-listing, and fair pricing.</p>
+    <nav class="navbar">
+      <div class="brand">
+        <div class="brand-badge">क</div>
+        <span>Kala Setu AI</span>
+      </div>
+      <div class="status-pill" id="apiStatusPill">
+        <span class="status-dot"></span>
+        <span>Open-Source Toolkit</span>
+      </div>
+    </nav>
+
+    <header class="hero">
+      <h1>Bridging Indian <span>Artisans</span> to Global Marketplaces</h1>
+      <p>Transform everyday craft photos into studio-ready shots, turn Hindi, Marathi, or English voice notes into catalog listings, and calculate fair selling prices in ₹.</p>
     </header>
 
-    <div class="grid">
-      <!-- 1. Studio Photo Enhancer + Before/After -->
-      <div class="card">
-        <h2>1. Studio Photo Enhancer</h2>
-        <label for="imageInput">Upload product photo</label>
-        <input type="file" id="imageInput" accept="image/*" />
-        <button id="enhanceBtn" onclick="enhanceImage()">Enhance Photo</button>
+    <div class="tabs" role="tablist">
+      <button class="tab-btn active" onclick="switchTab('photo', this)">Studio Photo</button>
+      <button class="tab-btn" onclick="switchTab('listing', this)">Voice-to-Listing</button>
+      <button class="tab-btn" onclick="switchTab('price', this)">Fair Price (₹)</button>
+    </div>
 
-        <div id="compareContainer" style="display:none;">
-          <div class="compare-grid">
-            <div class="img-box">
-              <span>Before (Original)</span>
-              <img id="originalPreview" alt="Original product" />
-            </div>
-            <div class="img-box">
-              <span>After (Studio)</span>
-              <img id="enhancedPreview" alt="Enhanced product" />
-            </div>
+    <!-- Tab 1: Studio Photo Enhancer -->
+    <section id="panel-photo" class="panel active">
+      <div class="panel-header">
+        <h2>Studio Photo Enhancer</h2>
+        <p>Upload any handicraft photo (JPEG, PNG, or WEBP up to 10 MB) for lighting lift and a clean 1080×1080 white canvas.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <label class="dropzone" id="dropzone" for="imageInput">
+            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" />
+            <div class="dropzone-icon">📸</div>
+            <strong id="fileLabel">Click to upload or drag a photo here</strong>
+            <small>Supports JPEG, PNG, WEBP • Auto EXIF rotation</small>
+          </label>
+          <button class="btn btn-primary" id="enhanceBtn" onclick="enhanceImage()">Enhance Product Photo</button>
+          <button class="btn btn-dark" id="downloadBtn" style="display:none;" onclick="downloadEnhanced()">Download Studio Photo</button>
+          <div class="status-note" id="imageStatus"></div>
+        </div>
+
+        <div class="compare-grid">
+          <div class="img-card">
+            <span>Before</span>
+            <div class="placeholder-box" id="originalPlaceholder">Original preview appears here</div>
+            <img id="originalPreview" alt="Original product" style="display:none;" />
           </div>
-          <button class="btn-secondary" onclick="downloadEnhanced()">Download Enhanced Photo</button>
+          <div class="img-card">
+            <span>After (Studio)</span>
+            <div class="placeholder-box" id="enhancedPlaceholder">Enhanced 1080×1080 image appears here</div>
+            <img id="enhancedPreview" alt="Enhanced product" style="display:none;" />
+          </div>
         </div>
-        <div id="imageStatus" class="status-note"></div>
       </div>
+    </section>
 
-      <!-- 2. Voice-to-Catalog Listing Generator -->
-      <div class="card">
-        <h2>2. Voice-to-Catalog Listing</h2>
-        <label for="categoryInput">Craft Category</label>
-        <select id="categoryInput">
-          <option value="Pottery">Pottery</option>
-          <option value="Handloom">Handloom</option>
-          <option value="Woodcraft">Woodcraft</option>
-          <option value="Jewellery">Jewellery</option>
-          <option value="Painting">Painting</option>
-        </select>
-
-        <label for="voiceLang">Voice Language</label>
-        <div class="row">
-          <select id="voiceLang">
-            <option value="hi-IN">Hindi (हिन्दी)</option>
-            <option value="mr-IN">Marathi (मराठी)</option>
-            <option value="en-IN">English (India)</option>
+    <!-- Tab 2: Voice-to-Listing -->
+    <section id="panel-listing" class="panel">
+      <div class="panel-header">
+        <h2>Multilingual Voice-to-Catalog Listing</h2>
+        <p>Speak in Hindi, Marathi, or English—or type directly—to generate a clean marketplace title, description, and SEO tags.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="categoryInput">Craft Category</label>
+          <select id="categoryInput">
+            <option value="Pottery">Pottery & Terracotta</option>
+            <option value="Handloom">Handloom & Textiles</option>
+            <option value="Woodcraft">Woodcraft</option>
+            <option value="Jewellery">Handmade Jewellery</option>
+            <option value="Painting">Folk Painting</option>
           </select>
-          <button type="button" id="voiceBtn" class="btn-voice" style="margin-top:0;" onclick="toggleVoiceInput()">🎤 Speak</button>
+
+          <label for="voiceLang">Voice Input Language</label>
+          <div class="voice-row">
+            <select id="voiceLang">
+              <option value="hi-IN">Hindi (हिन्दी)</option>
+              <option value="mr-IN">Marathi (मराठी)</option>
+              <option value="en-IN">English (India)</option>
+            </select>
+            <button type="button" id="voiceBtn" class="btn btn-voice" onclick="toggleVoiceInput()">🎤 Speak</button>
+          </div>
+
+          <label for="rawText">Product Description</label>
+          <textarea id="rawText" rows="4" placeholder="Example: Haath se banayi mitti ki diyas, Diwali ke liye eco-friendly packaging ke saath..."></textarea>
+
+          <button class="btn btn-primary" onclick="generateListing()">Generate Marketplace Listing</button>
+          <div class="status-note" id="voiceStatus"></div>
         </div>
-        <div id="voiceStatus" class="status-note"></div>
 
-        <label for="rawText">Product Description</label>
-        <textarea id="rawText" rows="3" placeholder="Speak or type: e.g., Haath se banayi mitti ki diyas, Diwali ke liye..."></textarea>
-
-        <button onclick="generateListing()">Generate Listing</button>
-        <div id="listingResult" class="result" style="display:none;"></div>
-        <button id="copyListingBtn" class="btn-secondary" style="display:none;" onclick="copyListing()">Copy Listing</button>
+        <div>
+          <label>Generated Listing Preview</label>
+          <div class="output-box" id="listingOutput">
+            <p style="margin:0;">Your marketplace title, buyer-friendly description, and SEO tags will appear here.</p>
+          </div>
+          <button class="btn btn-dark" id="copyListingBtn" style="display:none;" onclick="copyListing()">Copy Listing</button>
+        </div>
       </div>
+    </section>
 
-      <!-- 3. Fair Price Estimator -->
-      <div class="card">
-        <h2>3. Fair Price Estimator (₹)</h2>
-        <label for="matCost">Material Cost (₹)</label>
-        <input type="number" id="matCost" value="250" min="1" />
-        <label for="hours">Hours Spent</label>
-        <input type="number" id="hours" value="4" min="0.5" step="0.5" />
-        <label for="wage">Hourly Wage (₹)</label>
-        <input type="number" id="wage" value="100" min="1" />
-        <button onclick="suggestPrice()">Calculate Fair Price</button>
+    <!-- Tab 3: Fair Price Estimator -->
+    <section id="panel-price" class="panel">
+      <div class="panel-header">
+        <h2>Fair Price Estimator (₹ INR)</h2>
+        <p>Price your craft transparently so material cost, artisan labour, and sustainable margins are always covered.</p>
+      </div>
+      <div class="two-col">
+        <div>
+          <label for="matCost">Material Cost (₹)</label>
+          <input type="number" id="matCost" value="250" min="1" />
 
-        <div id="priceResult" style="display:none;">
-          <div class="price-grid">
-            <div class="price-tile">
+          <label for="hours">Hours Spent Crafting</label>
+          <input type="number" id="hours" value="4" min="0.5" step="0.5" />
+
+          <label for="wage">Fair Hourly Wage (₹)</label>
+          <input type="number" id="wage" value="100" min="1" />
+
+          <button class="btn btn-primary" onclick="suggestPrice()">Calculate Fair Price Range</button>
+          <div class="status-note" id="priceStatus"></div>
+        </div>
+
+        <div>
+          <div class="price-cards">
+            <div class="price-card">
               <small>Minimum</small>
               <strong id="minPrice">—</strong>
             </div>
-            <div class="price-tile recommended">
+            <div class="price-card featured">
               <small>Recommended</small>
               <strong id="recPrice">—</strong>
             </div>
-            <div class="price-tile">
+            <div class="price-card">
               <small>Premium</small>
               <strong id="premPrice">—</strong>
             </div>
           </div>
-          <div id="priceBreakdown" class="result"></div>
+
+          <div class="breakdown-list" id="priceBreakdown">
+            <div class="breakdown-row"><span>Material Cost</span><span id="bdMat">—</span></div>
+            <div class="breakdown-row"><span>Labour Cost</span><span id="bdLab">—</span></div>
+            <div class="breakdown-row"><span>Base Cost (Before Margin)</span><span id="bdBase">—</span></div>
+          </div>
         </div>
       </div>
-    </div>
+    </section>
+
+    <footer>
+      Built open source under the MIT License for <strong>.NET Conf Amravati 2027</strong> •
+      <a href="https://github.com/ishwarinasare05/kala-setu-ai" target="_blank" rel="noopener">GitHub Repo</a> •
+      <a href="https://kala-setu-ai.onrender.com/docs" target="_blank" rel="noopener">API Docs</a>
+    </footer>
   </div>
 
   <script>
@@ -236,45 +615,87 @@
     let originalObjectUrl = null;
     let latestListingText = "";
 
-    // ---------- 1. Image Enhancer + Before/After + Download ----------
+    // Tabs
+    function switchTab(name, btn) {
+      document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`panel-${name}`).classList.add("active");
+    }
+
+    // Drag & drop + file preview
+    const dropzone = document.getElementById("dropzone");
+    const imageInput = document.getElementById("imageInput");
+
+    dropzone.addEventListener("dragover", (e) => {
+      e.preventDefault();
+      dropzone.classList.add("dragover");
+    });
+    dropzone.addEventListener("dragleave", () => dropzone.classList.remove("dragover"));
+    dropzone.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dropzone.classList.remove("dragover");
+      if (e.dataTransfer.files.length) {
+        imageInput.files = e.dataTransfer.files;
+        handleFileSelected(imageInput.files[0]);
+      }
+    });
+
+    imageInput.addEventListener("change", () => {
+      if (imageInput.files[0]) handleFileSelected(imageInput.files[0]);
+    });
+
+    function handleFileSelected(file) {
+      document.getElementById("fileLabel").textContent = file.name;
+      if (originalObjectUrl) URL.revokeObjectURL(originalObjectUrl);
+      originalObjectUrl = URL.createObjectURL(file);
+      const prev = document.getElementById("originalPreview");
+      prev.src = originalObjectUrl;
+      prev.style.display = "block";
+      document.getElementById("originalPlaceholder").style.display = "none";
+      document.getElementById("imageStatus").textContent = "Ready to enhance.";
+    }
+
+    // 1. Enhance Image
     async function enhanceImage() {
-      const fileInput = document.getElementById("imageInput");
       const status = document.getElementById("imageStatus");
       const btn = document.getElementById("enhanceBtn");
+      const file = imageInput.files[0];
 
-      if (!fileInput.files[0]) {
-        status.textContent = "Please choose an image file first.";
+      if (!file) {
+        status.textContent = "Please select a handicraft photo first.";
         return;
       }
 
-      const file = fileInput.files[0];
       btn.disabled = true;
       btn.textContent = "Enhancing...";
-      status.textContent = "Processing photo...";
+      status.textContent = "Sending image to Kala Setu AI (first request may take ~30s on free tier)...";
 
       try {
-        if (originalObjectUrl) URL.revokeObjectURL(originalObjectUrl);
-        originalObjectUrl = URL.createObjectURL(file);
-        document.getElementById("originalPreview").src = originalObjectUrl;
-
         const formData = new FormData();
         formData.append("file", file);
 
         const res = await fetch(`${API_BASE}/enhance-image`, { method: "POST", body: formData });
-        if (!res.ok) throw new Error("Failed to enhance image. Is the backend running?");
+        if (!res.ok) {
+          const errText = await res.text();
+          throw new Error(errText || "Could not enhance image.");
+        }
 
         const blob = await res.blob();
         if (enhancedObjectUrl) URL.revokeObjectURL(enhancedObjectUrl);
         enhancedObjectUrl = URL.createObjectURL(blob);
 
-        document.getElementById("enhancedPreview").src = enhancedObjectUrl;
-        document.getElementById("compareContainer").style.display = "block";
-        status.textContent = "Done! Compare the original and enhanced versions above.";
+        const enh = document.getElementById("enhancedPreview");
+        enh.src = enhancedObjectUrl;
+        enh.style.display = "block";
+        document.getElementById("enhancedPlaceholder").style.display = "none";
+        document.getElementById("downloadBtn").style.display = "inline-flex";
+        status.textContent = "Done! Your 1080×1080 studio-ready image is ready to download.";
       } catch (err) {
-        status.textContent = err.message;
+        status.textContent = `Error: ${err.message}`;
       } finally {
         btn.disabled = false;
-        btn.textContent = "Enhance Photo";
+        btn.textContent = "Enhance Product Photo";
       }
     }
 
@@ -282,23 +703,23 @@
       if (!enhancedObjectUrl) return;
       const a = document.createElement("a");
       a.href = enhancedObjectUrl;
-      a.download = "kala-setu-enhanced.jpg";
+      a.download = "kala-setu-studio.jpg";
       document.body.appendChild(a);
       a.click();
       a.remove();
     }
 
-    // ---------- 2. Web Speech API Voice Input (hi-IN / mr-IN / en-IN) ----------
+    // 2. Web Speech API
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
     let recognition = null;
     let isListening = false;
 
     function toggleVoiceInput() {
       const voiceBtn = document.getElementById("voiceBtn");
-      const voiceStatus = document.getElementById("voiceStatus");
+      const status = document.getElementById("voiceStatus");
 
       if (!SpeechRecognition) {
-        voiceStatus.textContent = "Voice input works in Chrome or Edge. Please type your description below.";
+        status.textContent = "Voice input works best in Chrome or Edge. Please type your description.";
         return;
       }
 
@@ -313,13 +734,13 @@
       recognition.continuous = false;
 
       const textarea = document.getElementById("rawText");
-      const startingText = textarea.value.trim();
+      const base = textarea.value.trim();
 
       recognition.onstart = () => {
         isListening = true;
         voiceBtn.classList.add("listening");
         voiceBtn.textContent = "⏹ Stop";
-        voiceStatus.textContent = `Listening (${recognition.lang})... speak clearly.`;
+        status.textContent = `Listening (${recognition.lang})...`;
       };
 
       recognition.onresult = (event) => {
@@ -327,57 +748,67 @@
         for (let i = 0; i < event.results.length; i++) {
           transcript += event.results[i][0].transcript;
         }
-        textarea.value = startingText ? `${startingText} ${transcript}` : transcript;
+        textarea.value = base ? `${base} ${transcript}` : transcript;
       };
 
       recognition.onerror = (event) => {
-        voiceStatus.textContent = `Mic error: ${event.error}. Check microphone permissions.`;
+        status.textContent = `Microphone issue: ${event.error}`;
       };
 
       recognition.onend = () => {
         isListening = false;
         voiceBtn.classList.remove("listening");
         voiceBtn.textContent = "🎤 Speak";
-        if (!voiceStatus.textContent.startsWith("Mic error")) {
-          voiceStatus.textContent = "Captured! Click 'Generate Listing' below.";
-        }
       };
 
       recognition.start();
     }
 
-    // ---------- Listing Generator + Copy ----------
+    // Generate Listing
     async function generateListing() {
       const raw_text = document.getElementById("rawText").value.trim();
       const category = document.getElementById("categoryInput").value;
-      const box = document.getElementById("listingResult");
+      const output = document.getElementById("listingOutput");
+      const status = document.getElementById("voiceStatus");
       const copyBtn = document.getElementById("copyListingBtn");
 
       if (raw_text.length < 5) {
-        box.style.display = "block";
-        box.textContent = "Please speak or type at least 5 characters describing the product.";
-        copyBtn.style.display = "none";
+        status.textContent = "Please speak or type at least 5 characters.";
         return;
       }
 
+      status.textContent = "Generating listing...";
       try {
         const res = await fetch(`${API_BASE}/generate-listing`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ raw_text, category }),
         });
-        if (!res.ok) throw new Error("Could not generate listing. Check backend connection.");
+        if (!res.ok) throw new Error("Failed to generate listing.");
 
         const data = await res.json();
         latestListingText = `Title: ${data.title}\n\nDescription: ${data.description}\n\nTags: ${data.seo_tags.join(", ")}`;
-        box.style.display = "block";
-        box.textContent = latestListingText;
-        copyBtn.style.display = "block";
+
+        output.innerHTML = "";
+        const h3 = document.createElement("h3");
+        h3.textContent = data.title;
+        const p = document.createElement("p");
+        p.textContent = data.description;
+        const tagsWrap = document.createElement("div");
+        tagsWrap.className = "tags";
+        data.seo_tags.forEach((tag) => {
+          const span = document.createElement("span");
+          span.className = "tag";
+          span.textContent = `#${tag}`;
+          tagsWrap.appendChild(span);
+        });
+        output.append(h3, p, tagsWrap);
+
+        copyBtn.style.display = "inline-flex";
         copyBtn.textContent = "Copy Listing";
+        status.textContent = "Listing ready!";
       } catch (err) {
-        box.style.display = "block";
-        box.textContent = err.message;
-        copyBtn.style.display = "none";
+        status.textContent = `Error: ${err.message}`;
       }
     }
 
@@ -389,37 +820,37 @@
         copyBtn.textContent = "Copied!";
         setTimeout(() => (copyBtn.textContent = "Copy Listing"), 1800);
       } catch {
-        copyBtn.textContent = "Copy manually";
+        copyBtn.textContent = "Select & copy manually";
       }
     }
 
-    // ---------- 3. Fair Price Estimator ----------
+    // 3. Fair Price Estimator
     async function suggestPrice() {
       const material_cost = parseFloat(document.getElementById("matCost").value);
       const hours_spent = parseFloat(document.getElementById("hours").value);
       const hourly_wage = parseFloat(document.getElementById("wage").value);
       const category = document.getElementById("categoryInput").value;
+      const status = document.getElementById("priceStatus");
 
-      const wrap = document.getElementById("priceResult");
-      const breakdown = document.getElementById("priceBreakdown");
-
+      status.textContent = "Calculating fair price...";
       try {
         const res = await fetch(`${API_BASE}/suggest-price`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ material_cost, hours_spent, hourly_wage, category }),
         });
-        if (!res.ok) throw new Error("Invalid price inputs or backend not running.");
+        if (!res.ok) throw new Error("Please enter valid positive numbers.");
 
         const data = await res.json();
         document.getElementById("minPrice").textContent = `₹${data.min_price_inr}`;
         document.getElementById("recPrice").textContent = `₹${data.recommended_price_inr}`;
         document.getElementById("premPrice").textContent = `₹${data.premium_price_inr}`;
-        breakdown.textContent = `Material: ₹${data.material_cost_inr} | Labour: ₹${data.labour_cost_inr} | Base Cost: ₹${data.base_cost_inr}`;
-        wrap.style.display = "block";
+        document.getElementById("bdMat").textContent = `₹${data.material_cost_inr}`;
+        document.getElementById("bdLab").textContent = `₹${data.labour_cost_inr}`;
+        document.getElementById("bdBase").textContent = `₹${data.base_cost_inr}`;
+        status.textContent = "Updated using transparent half-up INR pricing.";
       } catch (err) {
-        breakdown.textContent = err.message;
-        wrap.style.display = "block";
+        status.textContent = `Error: ${err.message}`;
       }
     }
   </script>
