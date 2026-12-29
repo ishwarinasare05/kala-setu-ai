@@ -5,10 +5,12 @@
 Kala Setu AI is a lightweight, zero-cost, open-source web toolkit that helps Indian artisans prepare online marketplace listings faster. It combines studio-style product photo enhancement, multilingual voice-to-catalog generation, and a transparent fair price estimator in INR.
 
 ## Live Demo
-- **Web App (Frontend):** `https://ishwarinasare05.github.io/kala-setu-ai/frontend/`
-- **API Docs (Backend):** `https://<your-render-service>.onrender.com/docs`
+## Live Demo
+- **Web App (Frontend):** https://ishwarinasare05.github.io/kala-setu-ai/frontend/
+- **API Docs (Backend):** https://kala-setu-ai.onrender.com/docs
 
-*(Note: Free-tier backend instances may take ~30 seconds to wake up on the first request.)*
+*(Note: Free-tier backend instances typically take ~30 seconds to wake up on the first request.)*
+
 
 ## Features
 1. **Studio Photo Enhancer (`/enhance-image`)**
