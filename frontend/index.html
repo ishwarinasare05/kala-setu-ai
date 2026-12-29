@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kala Setu AI — Artisan Market Linkage</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f8fafc;
+      color: #0f172a;
+      margin: 0;
+      padding: 24px;
+    }
+    .container { max-width: 980px; margin: 0 auto; }
+    header { margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 1.9rem; color: #9a3412; }
+    header p { margin: 0; color: #475569; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+      display: flex;
+      flex-direction: column;
+    }
+    h2 { font-size: 1.15rem; margin: 0 0 12px; color: #1e293b; }
+    label { display: block; font-size: 0.85rem; margin: 10px 0 4px; font-weight: 600; color: #334155; }
+    input, textarea, select, button {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e1;
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    button {
+      margin-top: 12px;
+      background: #c2410c;
+      color: #fff;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    button:hover { background: #9a3412; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .btn-secondary {
+      background: #0f172a;
+      margin-top: 8px;
+    }
+    .btn-secondary:hover { background: #334155; }
+    .btn-voice {
+      background: #0369a1;
+      margin-top: 8px;
+    }
+    .btn-voice:hover { background: #075985; }
+    .btn-voice.listening {
+      background: #dc2626;
+      animation: pulse 1.2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .row { display: flex; gap: 8px; align-items: center; }
+    .row > * { flex: 1; }
+    .compare-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .img-box {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 6px;
+      background: #f8fafc;
+      text-align: center;
+    }
+    .img-box span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #64748b;
+      margin-bottom: 4px;
+    }
+    .img-box img {
+      max-width: 100%;
+      border-radius: 6px;
+      display: block;
+      margin: 0 auto;
+    }
+    .result {
+      margin-top: 12px;
+      padding: 12px;
+      background: #f1f5f9;
+      border-radius: 8px;
+      font-size: 0.85rem;
+      white-space: pre-wrap;
+      border: 1px solid #e2e8f0;
+      line-height: 1.45;
+    }
+    .status-note {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-top: 6px;
+      min-height: 1em;
+    }
+    .price-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .price-tile {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px 6px;
+      text-align: center;
+    }
+    .price-tile.recommended {
+      background: #fff7ed;
+      border-color: #fdba74;
+    }
+    .price-tile small { display: block; font-size: 0.7rem; color: #64748b; }
+    .price-tile strong { font-size: 0.95rem; color: #0f172a; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Kala Setu AI</h1>
+      <p>Empowering Indian artisans with studio product photos, multilingual voice-to-listing, and fair pricing.</p>
+    </header>
+
+    <div class="grid">
+      <!-- 1. Studio Photo Enhancer + Before/After -->
+      <div class="card">
+        <h2>1. Studio Photo Enhancer</h2>
+        <label for="imageInput">Upload product photo</label>
+        <input type="file" id="imageInput" accept="image/*" />
+        <button id="enhanceBtn" onclick="enhanceImage()">Enhance Photo</button>
+
+        <div id="compareContainer" style="display:none;">
+          <div class="compare-grid">
+            <div class="img-box">
+              <span>Before (Original)</span>
+              <img id="originalPreview" alt="Original product" />
+            </div>
+            <div class="img-box">
+              <span>After (Studio)</span>
+              <img id="enhancedPreview" alt="Enhanced product" />
+            </div>
+          </div>
+          <button class="btn-secondary" onclick="downloadEnhanced()">Download Enhanced Photo</button>
+        </div>
+        <div id="imageStatus" class="status-note"></div>
+      </div>
+
+      <!-- 2. Voice-to-Catalog Listing Generator -->
+      <div class="card">
+        <h2>2. Voice-to-Catalog Listing</h2>
+        <label for="categoryInput">Craft Category</label>
+        <select id="categoryInput">
+          <option value="Pottery">Pottery</option>
+          <option value="Handloom">Handloom</option>
+          <option value="Woodcraft">Woodcraft</option>
+          <option value="Jewellery">Jewellery</option>
+          <option value="Painting">Painting</option>
+        </select>
+
+        <label for="voiceLang">Voice Language</label>
+        <div class="row">
+          <select id="voiceLang">
+            <option value="hi-IN">Hindi (हिन्दी)</option>
+            <option value="mr-IN">Marathi (मराठी)</option>
+            <option value="en-IN">English (India)</option>
+          </select>
+          <button type="button" id="voiceBtn" class="btn-voice" style="margin-top:0;" onclick="toggleVoiceInput()">🎤 Speak</button>
+        </div>
+        <div id="voiceStatus" class="status-note"></div>
+
+        <label for="rawText">Product Description</label>
+        <textarea id="rawText" rows="3" placeholder="Speak or type: e.g., Haath se banayi mitti ki diyas, Diwali ke liye..."></textarea>
+
+        <button onclick="generateListing()">Generate Listing</button>
+        <div id="listingResult" class="result" style="display:none;"></div>
+        <button id="copyListingBtn" class="btn-secondary" style="display:none;" onclick="copyListing()">Copy Listing</button>
+      </div>
+
+      <!-- 3. Fair Price Estimator -->
+      <div class="card">
+        <h2>3. Fair Price Estimator (₹)</h2>
+        <label for="matCost">Material Cost (₹)</label>
+        <input type="number" id="matCost" value="250" min="1" />
+        <label for="hours">Hours Spent</label>
+        <input type="number" id="hours" value="4" min="0.5" step="0.5" />
+        <label for="wage">Hourly Wage (₹)</label>
+        <input type="number" id="wage" value="100" min="1" />
+        <button onclick="suggestPrice()">Calculate Fair Price</button>
+
+        <div id="priceResult" style="display:none;">
+          <div class="price-grid">
+            <div class="price-tile">
+              <small>Minimum</small>
+              <strong id="minPrice">—</strong>
+            </div>
+            <div class="price-tile recommended">
+              <small>Recommended</small>
+              <strong id="recPrice">—</strong>
+            </div>
+            <div class="price-tile">
+              <small>Premium</small>
+              <strong id="premPrice">—</strong>
+            </div>
+          </div>
+          <div id="priceBreakdown" class="result"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Update this URL after deploying your backend to Render / Hugging Face Spaces
+    const API_BASE = "http://127.0.0.1:8000";
+
+    let enhancedObjectUrl = null;
+    let originalObjectUrl = null;
+    let latestListingText = "";
+
+    // ---------- 1. Image Enhancer + Before/After + Download ----------
+    async function enhanceImage() {
+      const fileInput = document.getElementById("imageInput");
+      const status = document.getElementById("imageStatus");
+      const btn = document.getElementById("enhanceBtn");
+
+      if (!fileInput.files[0]) {
+        status.textContent = "Please choose an image file first.";
+        return;
+      }
+
+      const file = fileInput.files[0];
+      btn.disabled = true;
+      btn.textContent = "Enhancing...";
+      status.textContent = "Processing photo...";
+
+      try {
+        if (originalObjectUrl) URL.revokeObjectURL(originalObjectUrl);
+        originalObjectUrl = URL.createObjectURL(file);
+        document.getElementById("originalPreview").src = originalObjectUrl;
+
+        const formData = new FormData();
+        formData.append("file", file);
+
+        const res = await fetch(`${API_BASE}/enhance-image`, { method: "POST", body: formData });
+        if (!res.ok) throw new Error("Failed to enhance image. Is the backend running?");
+
+        const blob = await res.blob();
+        if (enhancedObjectUrl) URL.revokeObjectURL(enhancedObjectUrl);
+        enhancedObjectUrl = URL.createObjectURL(blob);
+
+        document.getElementById("enhancedPreview").src = enhancedObjectUrl;
+        document.getElementById("compareContainer").style.display = "block";
+        status.textContent = "Done! Compare the original and enhanced versions above.";
+      } catch (err) {
+        status.textContent = err.message;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = "Enhance Photo";
+      }
+    }
+
+    function downloadEnhanced() {
+      if (!enhancedObjectUrl) return;
+      const a = document.createElement("a");
+      a.href = enhancedObjectUrl;
+      a.download = "kala-setu-enhanced.jpg";
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    }
+
+    // ---------- 2. Web Speech API Voice Input (hi-IN / mr-IN / en-IN) ----------
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    let recognition = null;
+    let isListening = false;
+
+    function toggleVoiceInput() {
+      const voiceBtn = document.getElementById("voiceBtn");
+      const voiceStatus = document.getElementById("voiceStatus");
+
+      if (!SpeechRecognition) {
+        voiceStatus.textContent = "Voice input works in Chrome or Edge. Please type your description below.";
+        return;
+      }
+
+      if (isListening && recognition) {
+        recognition.stop();
+        return;
+      }
+
+      recognition = new SpeechRecognition();
+      recognition.lang = document.getElementById("voiceLang").value;
+      recognition.interimResults = true;
+      recognition.continuous = false;
+
+      const textarea = document.getElementById("rawText");
+      const startingText = textarea.value.trim();
+
+      recognition.onstart = () => {
+        isListening = true;
+        voiceBtn.classList.add("listening");
+        voiceBtn.textContent = "⏹ Stop";
+        voiceStatus.textContent = `Listening (${recognition.lang})... speak clearly.`;
+      };
+
+      recognition.onresult = (event) => {
+        let transcript = "";
+        for (let i = 0; i < event.results.length; i++) {
+          transcript += event.results[i][0].transcript;
+        }
+        textarea.value = startingText ? `${startingText} ${transcript}` : transcript;
+      };
+
+      recognition.onerror = (event) => {
+        voiceStatus.textContent = `Mic error: ${event.error}. Check microphone permissions.`;
+      };
+
+      recognition.onend = () => {
+        isListening = false;
+        voiceBtn.classList.remove("listening");
+        voiceBtn.textContent = "🎤 Speak";
+        if (!voiceStatus.textContent.startsWith("Mic error")) {
+          voiceStatus.textContent = "Captured! Click 'Generate Listing' below.";
+        }
+      };
+
+      recognition.start();
+    }
+
+    // ---------- Listing Generator + Copy ----------
+    async function generateListing() {
+      const raw_text = document.getElementById("rawText").value.trim();
+      const category = document.getElementById("categoryInput").value;
+      const box = document.getElementById("listingResult");
+      const copyBtn = document.getElementById("copyListingBtn");
+
+      if (raw_text.length < 5) {
+        box.style.display = "block";
+        box.textContent = "Please speak or type at least 5 characters describing the product.";
+        copyBtn.style.display = "none";
+        return;
+      }
+
+      try {
+        const res = await fetch(`${API_BASE}/generate-listing`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ raw_text, category }),
+        });
+        if (!res.ok) throw new Error("Could not generate listing. Check backend connection.");
+
+        const data = await res.json();
+        latestListingText = `Title: ${data.title}\n\nDescription: ${data.description}\n\nTags: ${data.seo_tags.join(", ")}`;
+        box.style.display = "block";
+        box.textContent = latestListingText;
+        copyBtn.style.display = "block";
+        copyBtn.textContent = "Copy Listing";
+      } catch (err) {
+        box.style.display = "block";
+        box.textContent = err.message;
+        copyBtn.style.display = "none";
+      }
+    }
+
+    async function copyListing() {
+      if (!latestListingText) return;
+      const copyBtn = document.getElementById("copyListingBtn");
+      try {
+        await navigator.clipboard.writeText(latestListingText);
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => (copyBtn.textContent = "Copy Listing"), 1800);
+      } catch {
+        copyBtn.textContent = "Copy manually";
+      }
+    }
+
+    // ---------- 3. Fair Price Estimator ----------
+    async function suggestPrice() {
+      const material_cost = parseFloat(document.getElementById("matCost").value);
+      const hours_spent = parseFloat(document.getElementById("hours").value);
+      const hourly_wage = parseFloat(document.getElementById("wage").value);
+      const category = document.getElementById("categoryInput").value;
+
+      const wrap = document.getElementById("priceResult");
+      const breakdown = document.getElementById("priceBreakdown");
+
+      try {
+        const res = await fetch(`${API_BASE}/suggest-price`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ material_cost, hours_spent, hourly_wage, category }),
+        });
+        if (!res.ok) throw new Error("Invalid price inputs or backend not running.");
+
+        const data = await res.json();
+        document.getElementById("minPrice").textContent = `₹${data.min_price_inr}`;
+        document.getElementById("recPrice").textContent = `₹${data.recommended_price_inr}`;
+        document.getElementById("premPrice").textContent = `₹${data.premium_price_inr}`;
+        breakdown.textContent = `Material: ₹${data.material_cost_inr} | Labour: ₹${data.labour_cost_inr} | Base Cost: ₹${data.base_cost_inr}`;
+        wrap.style.display = "block";
+      } catch (err) {
+        breakdown.textContent = err.message;
+        wrap.style.display = "block";
+      }
+    }
+  </script>
+</body>
+</html>
